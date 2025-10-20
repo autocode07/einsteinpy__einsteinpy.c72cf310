@@ -80,12 +80,10 @@ class RK45(integrate.RK45):
             Relative tolerance, defaults to 0.2*stepsize
         atol : float
             Absolute tolerance, defaults to rtol/0.8e3
-        
+    
         """
         vectorized = not type(y0) == float
         self._t_bound = t_bound
-        if rtol is None:
-            rtol = 0.2 * stepsize
         if atol is None:
             atol = rtol / 0.8e3
         super(RK45, self).__init__(
