@@ -48,15 +48,33 @@ def time_velocity(pos_vec, vel_vec, mass):
         Velocity of time
 
     """
-    # this function considers SI units only
-    a = schwarzschild_radius(mass).value
-    c = constant.c.value
-    num1 = (1 / ((c ** 2) * (1 + (a / pos_vec[0])))) * (vel_vec[0] ** 2)
-    num2 = ((pos_vec[0] ** 2) / (c ** 2)) * (vel_vec[1] ** 2)
-    num3 = (
-        ((pos_vec[0] ** 2) / (c ** 2)) * (np.sin(pos_vec[1]) ** 2) * (vel_vec[2] ** 2)
-    )
-    deno = 1 + (a / pos_vec[0])
-    time_vel_squared = (1 + num1 + num2 + num3) / deno
-    time_vel = np.sqrt(time_vel_squared)
-    return time_vel * u.one
+    # Extract position components
+    r = pos_vec[0] * u.m
+    theta = pos_vec[1] * u.rad
+    
+    # Extract velocity components
+    dr_dt = vel_vec[0] * u.m / u.s
+    dtheta_dt = vel_vec[1] * u.rad / u.s
+    dphi_dt = vel_vec[2] * u.rad / u.s
+    
+    # Calculate Schwarzschild radius
+    rs = schwarzschild_radius(mass)
+    
+    # Calculate the velocity of time using the Schwarzschild metric
+    # dt/dτ = 1/√(1 - rs/r - (1/c²)[(dr/dt)² + r²(dθ/dt)² + r²sin²θ(dφ/dt)²])
+    
+    # Gravitational time dilation factor
+    grav_factor = 1 - rs / r
+    
+    # Kinetic terms
+    radial_term = (dr_dt / constant.c) ** 2
+    angular_term = ((r * dtheta_dt) / constant.c) ** 2
+    azimuthal_term = ((r * np.sin(theta) * dphi_dt) / constant.c) ** 2
+    
+    # Total kinetic contribution
+    kinetic_terms = radial_term + angular_term + azimuthal_term
+    
+    # Calculate dt/dτ
+    dt_dtau = 1 / np.sqrt(grav_factor - kinetic_terms)
+    
+    return dt_dtau.to(u.dimensionless_unscaled)
