@@ -124,11 +124,6 @@ class Schwarzschild:
     def christ_sym1_22(self, vec):
         return self.schwarzschild_r.value - vec[1]
 
-    def christ_sym1_33(self, vec):
-        return (
-            (-1 + (self.schwarzschild_r.value / vec[1])) * vec[1] * np.sin(vec[2]) ** 2
-        )
-
     def christ_sym0_01(self, vec):
         num = _G * self.M.value
         deno1 = -2 * _G * self.M.value + (_c ** 2) * vec[1]
@@ -174,12 +169,6 @@ class Schwarzschild:
 
         f_dict = {0: f0_3, 1: f0_3, 2: f0_3, 3: f0_3, 4: f4, 5: f5, 6: f6, 7: f7}
         return f_dict[i]()
-
-    def f_vec(self, ld, vec):
-        f_vec_vals = np.zeros(shape=vec.shape, dtype=vec.dtype)
-        for i in range(len(vec)):
-            f_vec_vals[i] = self.f(i, vec)
-        return _c * f_vec_vals
 
     def calculate_trajectory(
         self,
