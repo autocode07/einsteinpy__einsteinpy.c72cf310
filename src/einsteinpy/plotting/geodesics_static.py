@@ -89,27 +89,8 @@ class StaticGeodesicPlotter:
         color = "#ffcc00"
         self.ax.add_patch(mpl.patches.Circle((0, 0), radius.value, lw=0, color=color))
 
-    def plot(
-        self,
-        pos_vec,
-        vel_vec,
-        end_lambda=10,
-        step_size=1e-3,
-        color="#{:06x}".format(random.randint(0, 0xFFFFFF)),
-    ):
-
+    def plot(self, pos_vec, vel_vec, end_lambda=10, step_size=0.001, color=
+        '#{:06x}'.format(random.randint(0, 16777215))):
+        """TODO: Implement this function"""
+        self.plot_trajectory(pos_vec, vel_vec, end_lambda, step_size, color)
         self.plot_attractor()
-        self._attractor_present = True
-
-        lines, x0, y0 = self.plot_trajectory(
-            pos_vec, vel_vec, end_lambda, step_size, color
-        )
-
-        l, = self.ax.plot(x0, y0, "o", mew=0, color=lines[0].get_color())
-        lines.append(l)
-
-        self.ax.set_xlabel("$x$ (km)")
-        self.ax.set_ylabel("$y$ (km)")
-        self.ax.set_aspect(1)
-
-        return lines
